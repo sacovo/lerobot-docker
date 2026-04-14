@@ -1,0 +1,17 @@
+[project]
+name = "lerobot-docker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "lerobot-policy-act-ttt",
+  "lerobot[async,smolvlva,peft]",
+  "num2words>=0.5.14",
+  "transformers>=4.57.3",
+  "wandb>=0.21.4",
+]
+
+[tool.uv.sources]
+lerobot = { git = "https://github.com/huggingface/lerobot.git", rev = "v0.5.1" }
+lerobot-policy-act-ttt = { git = "https://github.com/sacovo/lerobot_policy_act_ttt.git", rev = "015e9c11f216b4fe09acbef705d749f6fdea112f" }

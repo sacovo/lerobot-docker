@@ -37,7 +37,9 @@ RUN chown -R user:user /work
 
 USER user
 
-RUN uv venv --python python${PYTHON_VERSION} && uv pip install "git+https://github.com/huggingface/lerobot.git@17c5a0774faf2ed956315bb225daa8791f650a96#egg=lerobot[smolvlva,async]" "git+https://github.com/sacovo/lerobot_policy_act_ttt.git@7bc667b14d0468e2fd939de4b9a42be9b2410693" wandb transformers num2words
+COPY pyproject.toml uv.lock ./
+
+RUN uv venv --python python${PYTHON_VERSION} && uv sync
 
 RUN echo "source /work/.venv/bin/activate" >> /home/user/.bashrc
 
